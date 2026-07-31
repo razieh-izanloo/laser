@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'iranSans';
+    src: url('./assets/fonts/IRANSansFaNum.ttf');
+}
+
+body{
+    direction: rtl;
+    background:#f8f8fc;
+        font-family: 'iranSans', sans-serif;
+
+}

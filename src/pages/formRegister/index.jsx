@@ -1,6 +1,7 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, Fragment } from "react";
 import { Printer } from "lucide-react";
 import SignatureCanvas from "react-signature-canvas";
+import { useLocation, useNavigate } from "react-router-dom";
 
 /**
  * LaserClinicForm
@@ -182,22 +183,26 @@ function RadioGroup({
   value,
   onChange,
   required = true,
+  element
 }) {
   return (
     <div className="flex items-center gap-4 flex-wrap">
       <Label required={required}>{label}</Label>
-      {options.map((opt) => (
-        <label key={opt.value} className="flex items-center gap-1 text-[13px]">
-          <input
-            type="radio"
-            name={name}
-            required={required}
-            checked={value === opt.value}
-            onChange={() => onChange(opt.value)}
-            className="w-4 h-4 accent-black"
-          />
-          {opt.label}
-        </label>
+      {options.map((opt, index) => (
+        <Fragment key={opt.value}>
+          <label className="flex items-center gap-1 text-[13px]">
+            <input
+              type="radio"
+              name={name}
+              required={required}
+              checked={value === opt.value}
+              onChange={() => onChange(opt.value)}
+              className="w-4 h-4 accent-black"
+              />
+            {opt.label}
+          </label>
+              {(element && index === 0) && element}
+        </Fragment>
       ))}
     </div>
   );
@@ -267,13 +272,17 @@ const signature = sigRef.current
 
     // window.print();
   }
+const navigate = useNavigate()
+const location = useLocation()
+const isPageAdd = location.pathname.includes('/add')
 
-  return (
+return (
+    <>
+    <button onClick={() => navigate(-1)}>بازگشت</button>
     <form
       onSubmit={handleSubmit}
       dir="rtl"
       lang="fa"
-      style={{ fontFamily: "Tahoma, Vazirmatn, Arial, sans-serif" }}
     >
       <style>{`
         @page { size: A4; margin: 12mm; }
@@ -289,21 +298,22 @@ const signature = sigRef.current
 
               {/* ---------------- صفحه ۲: فرم مشخصات و سوابق پزشکی ---------------- */}
         <div
-          className="print-page mx-auto bg-white shadow-lg mt-6 p-10 text-[13px] leading-7"
+          className="print-page mx-auto bg-white shadow-lg mt-6 p-5 text-[13px] leading-7"
           style={{ width: "210mm", minHeight: "297mm" }}
         >
           {/* ردیف بالای فرم: کد پرونده / پکیج / بعدی */}
-          <div className="flex justify-between items-center mb-6">
-            <div className="border border-black px-3 py-1 rounded flex items-center gap-2">
-              <span>ق/</span>
+          <div className="flex justify-between items-center mb-5">
+                      <div className="border border-black px-3 py-1 rounded flex items-center gap-2">
+              <span>بعدی:</span>
               <input
                 type="text"
                 required
-                value={form.fileCode}
-                onChange={handleChange("fileCode")}
+                value={form.nextNo}
+                onChange={handleChange("nextNo")}
                 className="w-16 bg-transparent outline-none text-center"
               />
             </div>
+
             <div className="border border-black px-3 py-1 rounded flex items-center gap-2">
               <span>پکیج:</span>
               <input
@@ -314,16 +324,17 @@ const signature = sigRef.current
                 className="w-20 bg-transparent outline-none text-center"
               />
             </div>
-            <div className="border border-black px-3 py-1 rounded flex items-center gap-2">
-              <span>بعدی:</span>
+                        <div className="border border-black px-3 py-1 rounded flex items-center gap-2">
+              <span>ق/</span>
               <input
                 type="text"
                 required
-                value={form.nextNo}
-                onChange={handleChange("nextNo")}
+                value={form.fileCode}
+                onChange={handleChange("fileCode")}
                 className="w-16 bg-transparent outline-none text-center"
               />
             </div>
+
           </div>
 
           {/* مشخصات فردی */}
@@ -393,30 +404,32 @@ const signature = sigRef.current
           </div>
 
           {/* نحوه آشنایی */}
-          <div className="border border-black rounded p-3 mb-4">
+          <div className="flex items-center border border-black rounded p-3 mb-4">
+          <div className="min-w-fit">نحوه آشنایی با مرکز:</div>
             <RadioGroup
               name="referralSource"
-              label="نحوه آشنایی شما با مرکز:"
               value={form.referralSource}
-              onChange={(v) => setField("referralSource", v)}
-              options={[
-                { value: "friends", label: "از طریق دوستان" },
-                { value: "instagram", label: "اینستاگرام" },
-                { value: "telegram", label: "تلگرام" },
-                { value: "site", label: "سایت این مرکز" },
-                { value: "magazine", label: "مجلات" },
-                { value: "sms", label: "SMS" },
-                { value: "ads", label: "از طریق تبلیغات" },
-                { value: "other", label: "غیره" },
-              ]}
-            />
-            <div className="mt-2">
+              element={
+                            <div className="mt-2 w-[66%]">
               <TextField
                 label="ذکر نام:"
                 value={form.referralName}
                 onChange={handleChange("referralName")}
               />
             </div>
+              }
+              onChange={(v) => setField("referralSource", v)}
+              options={[
+                { value: "friends", label: "از طریق دوستان" },
+                { value: "ads", label: "از طریق تبلیغات" },
+                { value: "telegram", label: "تلگرام" },
+                { value: "sms", label: "SMS" },
+                { value: "instagram", label: "اینستاگرام" },
+                { value: "magazine", label: "مجلات" },
+                { value: "site", label: "سایت این مرکز" },
+                { value: "other", label: "غیره" },
+              ]}
+            />
           </div>
 
           {/* ناحیه هدف */}
@@ -522,7 +535,7 @@ const signature = sigRef.current
 
           <div className="mb-4">
             <TextField
-              label="سابقه پزشکی خاص دیگری که در بالا ذکر نشده:"
+              label="چنانچه هر نوع سابقه پزشکی خاص دیگری دارید که در مطالب بالا عنوان نکرده اید ذکر نمائید."
               value={form.otherMedicalHistory}
               onChange={handleChange("otherMedicalHistory")}
               className="w-full"
@@ -622,7 +635,7 @@ const signature = sigRef.current
           {/* حساسیت */}
           <div className="mb-4">
             <TextField
-              label="سابقه هرگونه حساسیت و آلرژی (اگزمای پوستی، کهیر، آسم، ورم ملتحمه چشم و...) را ذکر نمائید:"
+              label="چنانچه سابقه هر گونه حساسیت و آلرژی (اگزما پوستی-کهیر-آسم-ورم ملتحمه چشم و..) دارید یا داشته اید نامش را ذگر نمائید؟"
               value={form.allergyHistory}
               onChange={handleChange("allergyHistory")}
               className="w-full"
@@ -632,7 +645,7 @@ const signature = sigRef.current
           {/* راش، زخم و ... */}
           <div className="mb-4">
             <TextField
-              label="سابقه راش، زخم، توده، خارش، خشکی، تغییر رنگ پوست، تغییر رنگ مو و ناخن را ذکر نمائید:"
+              label="چنانچه سایقه راش، توده، زخم، خارش، خشکی، تغییر رنگ ، هر نوع تغییر رنگ مو و ناخن داشته اید ذکر نمائید:"
               value={form.skinConditionHistory}
               onChange={handleChange("skinConditionHistory")}
               className="w-full"
@@ -813,6 +826,7 @@ const signature = sigRef.current
           ثبت فرم
         </button>
 
+          {!isPageAdd && 
         <button
           type="button"
           onClick={() => 
@@ -823,7 +837,9 @@ const signature = sigRef.current
           <Printer size={18} />
           چاپ فرم
         </button>
+          }
       </div>
     </form>
+    </>
   );
 }

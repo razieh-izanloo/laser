@@ -1,165 +1,42 @@
-import {
-  Bell,
-  CalendarDays,
-  Phone,
-  AlertCircle,
-  ChevronLeft,
-} from "lucide-react";
+import { Bell, CalendarDays, Phone, ChevronLeft } from "lucide-react";
 
 const colors = {
-  warning: {
-    bg: "bg-yellow-50",
-    icon: "bg-yellow-100 text-yellow-600",
-    badge: "bg-yellow-100 text-yellow-700",
-  },
-  success: {
-    bg: "bg-emerald-50",
-    icon: "bg-emerald-100 text-emerald-600",
-    badge: "bg-emerald-100 text-emerald-700",
-  },
-  danger: {
-    bg: "bg-red-50",
-    icon: "bg-red-100 text-red-600",
-    badge: "bg-red-100 text-red-700",
-  },
-  primary: {
-    bg: "bg-violet-50",
-    icon: "bg-violet-100 text-violet-600",
-    badge: "bg-violet-100 text-violet-700",
-  },
+  warning: { bg: "bg-[#FBF6EC]", icon: "bg-[#F4ECDC] text-[#B08D57]", badge: "bg-[#F4ECDC] text-[#8C6B36]" },
+  success: { bg: "bg-[#F3F6F1]", icon: "bg-[#E8EEE4] text-[#6F8F6A]", badge: "bg-[#E8EEE4] text-[#587E52]" },
+  danger: { bg: "bg-[#FBF1EF]", icon: "bg-[#F5E2DE] text-[#B1503F]", badge: "bg-[#F5E2DE] text-[#9A4534]" },
+  primary: { bg: "bg-[#FBF3F2]", icon: "bg-[#F1E1E0] text-[#9C5B5E]", badge: "bg-[#F1E1E0] text-[#9C5B5E]" },
 };
 
-export default function ReminderCard({
-  title,
-  description,
-  date,
-  type = "primary",
-}) {
+export default function ReminderCard({ title, description, date, type = "primary" }) {
   const style = colors[type];
 
   return (
-    <div
-      className={`
-      relative
-      overflow-hidden
-      rounded-3xl
-      border
-      border-white/50
-      backdrop-blur-xl
-      shadow-lg
-      p-5
-      ${style.bg}
-      transition-all
-      duration-300
-      hover:-translate-y-1
-      hover:shadow-2xl
-    `}
-    >
-      {/* Glow */}
-
-      <div className="absolute -top-16 -left-16 w-36 h-36 rounded-full bg-white/40 blur-3xl"></div>
-
-      <div className="relative z-10">
-
-        {/* Header */}
-
-        <div className="flex items-center justify-between">
-
-          <div
-            className={`
-            w-12
-            h-12
-            rounded-2xl
-            flex
-            items-center
-            justify-center
-            ${style.icon}
-          `}
-          >
-            <Bell size={22} />
-          </div>
-
-          <span
-            className={`
-            px-3
-            py-1
-            rounded-full
-            text-xs
-            font-semibold
-            ${style.badge}
-          `}
-          >
-            یادآوری
-          </span>
-
+    <div className={`rounded-2xl border border-[#EDE7DC] p-5 ${style.bg}`}>
+      <div className="flex items-center justify-between">
+        <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${style.icon}`}>
+          <Bell size={20} />
         </div>
+        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${style.badge}`}>
+          یادآوری
+        </span>
+      </div>
 
-        {/* Title */}
+      <h3 className="mt-5 text-lg font-bold text-[#262220]">{title}</h3>
+      <p className="mt-2 text-sm text-[#8B8479] leading-7">{description}</p>
 
-        <h3 className="mt-5 text-lg font-bold text-gray-800">
-          {title}
-        </h3>
+      <div className="mt-5 flex items-center gap-2 text-[#8B8479] text-sm">
+        <CalendarDays size={16} />
+        {date}
+      </div>
 
-        {/* Description */}
-
-        <p className="mt-2 text-sm text-gray-500 leading-7">
-          {description}
-        </p>
-
-        {/* Date */}
-
-        <div className="mt-5 flex items-center gap-2 text-gray-500 text-sm">
-
-          <CalendarDays size={17} />
-
-          {date}
-
-        </div>
-
-        {/* Buttons */}
-
-        <div className="mt-6 flex gap-3">
-
-          <button
-            className="
-            flex-1
-            h-11
-            rounded-xl
-            bg-gradient-to-r
-            from-violet-600
-            to-fuchsia-500
-            text-white
-            flex
-            items-center
-            justify-center
-            gap-2
-            hover:scale-[1.02]
-            transition
-          "
-          >
-            مشاهده
-
-            <ChevronLeft size={18} />
-
-          </button>
-
-          <button
-            className="
-            w-11
-            rounded-xl
-            bg-white
-            shadow
-            hover:bg-violet-50
-            flex
-            items-center
-            justify-center
-          "
-          >
-            <Phone size={18} />
-          </button>
-
-        </div>
-
+      <div className="mt-6 flex gap-3">
+        <button className="flex-1 h-11 rounded-xl bg-[#9C5B5E] hover:bg-[#7E4649] text-white flex items-center justify-center gap-2 transition">
+          مشاهده
+          <ChevronLeft size={17} />
+        </button>
+        <button className="w-11 rounded-xl bg-white border border-[#EDE7DC] hover:bg-[#F7F4EF] flex items-center justify-center transition">
+          <Phone size={17} />
+        </button>
       </div>
     </div>
   );

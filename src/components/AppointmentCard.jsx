@@ -1,136 +1,42 @@
-import {
-  CalendarDays,
-  Clock3,
-  Phone,
-  ChevronLeft,
-} from "lucide-react";
+import { CalendarDays, Clock3, Phone, ChevronLeft } from "lucide-react";
 
 const statusStyles = {
-  done: {
-    text: "انجام شد",
-    className:
-      "bg-emerald-100 text-emerald-700",
-  },
-  waiting: {
-    text: "در انتظار",
-    className:
-      "bg-amber-100 text-amber-700",
-  },
-  cancelled: {
-    text: "لغو شد",
-    className:
-      "bg-red-100 text-red-600",
-  },
+  done: { text: "انجام شد", className: "bg-[#E8EEE4] text-[#587E52]" },
+  waiting: { text: "در انتظار", className: "bg-[#F4ECDC] text-[#8C6B36]" },
+  cancelled: { text: "لغو شد", className: "bg-[#F5E2DE] text-[#9A4534]" },
 };
 
-export default function AppointmentCard({
-  name,
-  time,
-  phone,
-  status = "waiting",
-}) {
-  const currentStatus =
-    statusStyles[status] || statusStyles.waiting;
+export default function AppointmentCard({ name, time, phone, status = "waiting" }) {
+  const currentStatus = statusStyles[status] || statusStyles.waiting;
 
   return (
-    <div
-      className="
-      group
-      relative
-      overflow-hidden
-      rounded-3xl
-      bg-white/70
-      backdrop-blur-xl
-      border
-      border-white/40
-      shadow-lg
-      hover:shadow-2xl
-      transition-all
-      duration-300
-      p-5
-      "
-    >
-      {/* Glow */}
-      <div className="absolute -top-14 -left-10 w-32 h-32 rounded-full bg-fuchsia-200 blur-3xl opacity-30 group-hover:opacity-60 transition" />
+    <div className="rounded-2xl bg-white border border-[#EDE7DC] hover:border-[#DCD3C4] transition-all duration-300 p-5">
+      <div className="flex items-center justify-between">
+        <span className={`text-xs px-3 py-1 rounded-full font-medium ${currentStatus.className}`}>
+          {currentStatus.text}
+        </span>
 
-      <div className="relative z-10">
-
-        {/* Header */}
-
-        <div className="flex items-center justify-between">
-
-          <span
-            className={`text-xs px-3 py-1 rounded-full font-medium ${currentStatus.className}`}
-          >
-            {currentStatus.text}
-          </span>
-
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white flex items-center justify-center">
-
-            <CalendarDays size={22} />
-
-          </div>
-
+        <div className="w-11 h-11 rounded-xl bg-[#262220] text-white flex items-center justify-center">
+          <CalendarDays size={19} />
         </div>
-
-        {/* Name */}
-
-        <h3 className="mt-5 text-lg font-bold text-gray-800">
-          {name}
-        </h3>
-
-        {/* Time */}
-
-        <div className="mt-4 flex items-center gap-2 text-gray-500">
-
-          <Clock3 size={17} />
-
-          <span className="text-sm">
-            {time}
-          </span>
-
-        </div>
-
-        {/* Phone */}
-
-        <div className="mt-3 flex items-center gap-2 text-gray-500">
-
-          <Phone size={17} />
-
-          <span className="text-sm">
-            {phone}
-          </span>
-
-        </div>
-
-        {/* Button */}
-
-        <button
-          className="
-          mt-6
-          w-full
-          rounded-2xl
-          bg-gradient-to-r
-          from-violet-600
-          to-fuchsia-500
-          text-white
-          py-3
-          font-medium
-          flex
-          items-center
-          justify-center
-          gap-2
-          hover:scale-[1.02]
-          active:scale-95
-          transition
-          "
-        >
-          مشاهده پرونده
-
-          <ChevronLeft size={18} />
-        </button>
-
       </div>
+
+      <h3 className="mt-5 text-lg font-bold text-[#262220]">{name}</h3>
+
+      <div className="mt-4 flex items-center gap-2 text-[#8B8479]">
+        <Clock3 size={16} />
+        <span className="text-sm">{time}</span>
+      </div>
+
+      <div className="mt-2.5 flex items-center gap-2 text-[#8B8479]">
+        <Phone size={16} />
+        <span className="text-sm">{phone}</span>
+      </div>
+
+      <button className="mt-6 w-full rounded-xl bg-[#9C5B5E] hover:bg-[#7E4649] text-white py-3 font-medium flex items-center justify-center gap-2 transition">
+        مشاهده پرونده
+        <ChevronLeft size={17} />
+      </button>
     </div>
   );
 }

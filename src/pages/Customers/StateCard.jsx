@@ -5,58 +5,27 @@ export default function StatCard({
   value,
   subtitle,
   icon: Icon,
-  iconColor = "text-violet-600",
-  iconBg = "bg-violet-100",
+  iconColor = "text-[#9C5B5E]",
+  iconBg = "bg-[#F1E1E0]",
 }) {
   return (
-    <div
-      className="
-      group
-      relative
-      overflow-hidden
-      rounded-[28px]
-      border border-white/60
-      bg-white/80
-      backdrop-blur-xl
-      p-6
-      shadow-lg
-      transition-all
-      duration-300
-      hover:-translate-y-1
-      hover:shadow-2xl
-    "
-    >
-      {/* Glow */}
-      <div className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-violet-100 opacity-40 blur-3xl"></div>
-
-      <div className="relative flex items-start justify-between">
+    <div className="rounded-2xl border border-[#EDE7DC] bg-white p-6 transition-all duration-300 hover:border-[#DCD3C4]">
+      <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-gray-500">{title}</p>
+          <p className="text-sm text-[#8B8479]">{title}</p>
 
-          <h2 className="mt-3 text-4xl font-black text-gray-800">
+          <h2 className="mt-3 text-4xl font-black text-[#262220] tracking-tight">
             {value}
           </h2>
 
-          <div className="mt-4 flex items-center gap-1 text-xs font-medium text-emerald-600">
+          <div className="mt-4 flex items-center gap-1 text-xs font-medium text-[#587E52]">
             <ArrowUpRight size={14} />
             {subtitle}
           </div>
         </div>
 
-        <div
-          className={`
-            h-14
-            w-14
-            rounded-2xl
-            ${iconBg}
-            flex
-            items-center
-            justify-center
-            transition-all
-            group-hover:scale-110
-          `}
-        >
-          <Icon size={28} className={iconColor} />
+        <div className={`h-14 w-14 rounded-2xl ${iconBg} flex items-center justify-center shrink-0`}>
+          <Icon size={26} className={iconColor} />
         </div>
       </div>
     </div>
